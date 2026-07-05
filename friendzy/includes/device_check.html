@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.24/dist/sweetalert2.min.css"> <!-- SweetAlert CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.24/dist/sweetalert2.all.min.js"></script> <!-- SweetAlert JS -->
+    <style>
+    
+    </style>
+</head>
+<body>
+
+    <script>
+        // Function to check if the user is on a mobile device
+        function isMobileDevice() {
+            // Check for mobile user agents or small screen size (max 768px)
+            return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        }
+
+        // Show the attention message using SweetAlert on mobile devices
+        window.onload = function () {
+            if (isMobileDevice()) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Samll Screen Device Detected!',
+                    text: 'It seems like you\'re using Samll Screen Device. For better experience, please use a laptop or computer.',
+                    confirmButtonText: 'Got it!',
+                    confirmButtonColor: '#ffcc00'
+                });
+            }
+        };
+    </script>
+
+</body>
+</html>
